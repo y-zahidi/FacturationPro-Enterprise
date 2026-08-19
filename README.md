@@ -1,89 +1,94 @@
 # FacturationPro Enterprise
 
-> Windows desktop billing & invoicing system — C++ / Delphi VCL frontend, SQLite backend. Multi-user, role-based, prints PDF invoices, tracks clients and stock. Built for small-to-medium businesses that prefer a real installable Windows app over a SaaS web form.
+> A Windows desktop billing and inventory product for small businesses, covering quotations, invoices, payments, stock, reports, and role-aware administration.
 
-![status](https://img.shields.io/badge/status-active-5cf2c1?labelColor=0a0e14)
-![license](https://img.shields.io/badge/license-proprietary-5cf2c1?labelColor=0a0e14)
-![cpp](https://img.shields.io/badge/C%2B%2B-RAD%20Studio-5cf2c1?labelColor=0a0e14)
-![sqlite](https://img.shields.io/badge/sqlite-3-5cf2c1?labelColor=0a0e14)
+![Portfolio case study](https://img.shields.io/badge/status-portfolio_case_study-5cf2c1?labelColor=0a0e14)
+![Implementation](https://img.shields.io/badge/implementation-private-5cf2c1?labelColor=0a0e14)
+![Desktop](https://img.shields.io/badge/desktop-Windows_VCL-5cf2c1?labelColor=0a0e14)
+![Storage](https://img.shields.io/badge/storage-SQLite-5cf2c1?labelColor=0a0e14)
 
-> **This is not an open-source project.** This repository is a portfolio mirror — it contains snapshots of UI work, schema design and selected code, *not* the buildable source. The full application is private.
+## Case file
 
-## What it does
+FacturationPro is a standalone Windows application for the complete small-business billing loop:
 
-A standalone Windows app that handles the full small-business invoicing loop: clients → quotes → invoices → payments → stock movement → tax-ready reports. Eight modules, one SQLite file, one installer.
+```text
+Clients → Quotes → Invoices → Payments → Stock → Reports
+```
 
-| Module | Purpose |
-|---|---|
-| Dashboard | Today's revenue, top clients, low-stock alerts, KPIs |
-| Clients | CRUD, history, balance per client |
-| Articles | Catalogue + stock + low-stock thresholds |
-| Quotes | Generate, edit, convert to invoice |
-| Invoices | Multi-line, taxes, discounts, PDF export |
-| Payments | Partial payments, reconciliation |
-| Reports | Revenue / TVA / outstanding balance, exportable |
-| Settings | Company info, tax rates, users + roles |
+The product is designed for customers who need an installable, offline-capable application with local data ownership rather than a browser-only subscription workflow.
 
-## Why a desktop app in 2026
+This repository is a **portfolio mirror**. The complete buildable application and customer-specific implementation remain private; the public material documents the product shape, architecture, UI work, and selected evidence.
 
-Three reasons I picked C++ / VCL / SQLite over a Next.js + Supabase setup:
+## Product surface
 
-1. **The customer profile.** Small Moroccan businesses overwhelmingly want a thing they double-click that runs without the internet. Cloud SaaS means a monthly fee in a market that doesn't price-tolerate them.
-2. **Local data ownership.** A single SQLite file, on the customer's machine, backed up to a USB stick. No data leaves the building.
-3. **Engineering interest.** Doing real OOP in modern C++ on Windows is a different skill from React+Tailwind, and worth keeping sharp.
+| Module | Product responsibility |
+|:--|:--|
+| **Dashboard** | Revenue, top clients, low-stock alerts, and operational KPIs. |
+| **Clients** | History, balances, and customer records. |
+| **Articles** | Catalogue, inventory, and low-stock thresholds. |
+| **Quotes** | Create, edit, and convert quotations into invoices. |
+| **Invoices** | Multi-line items, taxes, discounts, and PDF export. |
+| **Payments** | Partial payments and reconciliation. |
+| **Reports** | Revenue, tax, and outstanding-balance reporting. |
+| **Settings** | Company information, tax rules, users, and roles. |
 
 ## Architecture
 
-```
-┌────────────────────────────────────────┐
-│        UI layer (VCL)                  │
-│  TFrame-based forms · custom controls  │
-│  ModernButton · ModernKPICard          │
-└──────────────┬─────────────────────────┘
-               │
-┌──────────────▼─────────────────────────┐
-│        Domain layer                    │
-│  Client / Article / Invoice            │
-│  PDFInvoiceGenerator · TaxCalculator   │
-└──────────────┬─────────────────────────┘
-               │
-┌──────────────▼─────────────────────────┐
-│        Persistence (FireDAC + SQLite)  │
-│  Repositories per aggregate            │
-│  Schema migrations on boot             │
-└────────────────────────────────────────┘
+```text
+VCL presentation layer
+  forms · frames · reusable controls
+        │
+        ▼
+Domain and application layer
+  client · article · invoice · tax · PDF generation
+        │
+        ▼
+Persistence layer
+  FireDAC repositories · SQLite · startup migrations
 ```
 
-## Screenshots
+The layered design keeps UI composition separate from domain calculations and persistence concerns. It also leaves room for future backup or multi-site integration without coupling the invoice workflow to the database file.
 
-![dashboard](screenshots/dashboard.png)
-![invoices](screenshots/invoices.png)
-![pdf-export](screenshots/pdf-export.png)
+## Technology and design choices
 
-## Stack
+- **C++ and Embarcadero RAD Studio** with the VCL framework.
+- **SQLite** for zero-configuration local persistence and offline operation.
+- **FireDAC** for data access and migration handling.
+- A small custom UI kit with reusable controls such as `ModernButton`, `ModernKPICard`, and `ModernTable`.
 
-- **C++** with Embarcadero RAD Studio (VCL framework).
-- **SQLite** for storage (file-based, zero config, works offline).
-- **FireDAC** for ORM-style data access + migrations.
-- **A small custom UI kit** (`ModernButton`, `ModernKPICard`, `ModernTable`) on top of VCL — the shipped app doesn't look like a 2007 Borland demo.
+The desktop choice is intentional: local data ownership, predictable installation, and offline operation are part of the product requirement rather than limitations to hide.
 
-## Roadmap (honest)
+## Visual evidence
 
-- [x] v1 — single-user, full invoicing loop, PDF export.
-- [x] v2 — multi-user with roles, per-client balances, low-stock dashboard.
-- [ ] v2.1 — editable in-grid invoice lines, smarter low-stock alerts.
-- [ ] v2.2 — automatic backup to USB / network share on close.
+| Dashboard | Invoices |
+|:--:|:--:|
+| ![FacturationPro dashboard](screenshots/dashboard.png) | ![FacturationPro invoices](screenshots/invoices.png) |
 
-Long-term ideas (no commitment yet): PostgreSQL backend for multi-site, REST layer for a web companion, multi-currency. These are interesting, not promised.
+![FacturationPro PDF export](screenshots/pdf-export.png)
 
-## Why this repo is private
+More UI states are available in [`screenshots/`](screenshots/), including clients, products, reports, settings, and login.
 
-The active customers using this software pay for it. Open-sourcing it would undercut them and me. The mirror here exists to:
+## Delivery milestones
 
-- Show the architecture and quality of the code.
-- Show the UI, with screenshots.
-- Show that the developer behind it is contactable for tailored builds.
+- [x] v1 — single-user billing loop and PDF export.
+- [x] v2 — roles, per-client balances, and low-stock dashboard.
+- [ ] v2.1 — editable invoice lines and smarter low-stock alerts.
+- [ ] v2.2 — automatic backup to USB or a network share on close.
 
-For licensing, custom builds, or to talk shop: yassirzahidi8@gmail.com.
+Longer-term ideas include a PostgreSQL multi-site backend, a web companion, and multi-currency support. They are documented as possibilities, not promises.
 
-— Yassir Zahidi · Rabat, Morocco · [portfolio](https://y-zahidi.github.io) · [linkedin](https://www.linkedin.com/in/yassir-zahidi/)
+## What this proves
+
+This case study demonstrates desktop product thinking, domain modeling, local persistence, reporting workflows, custom interface components, and the ability to design for a real operational context rather than only a browser demo.
+
+## Private implementation boundary
+
+The active customer implementation is private. This mirror exists to show architecture, UI quality, and product reasoning without exposing customer data, the buildable source, or proprietary deployment details.
+
+For licensing or custom-build discussions: **yassirzahidi8@gmail.com**.
+
+## References
+
+- [Portfolio](https://y-zahidi.github.io)
+- [GitHub profile](https://github.com/y-zahidi)
+- [LinkedIn](https://www.linkedin.com/in/yassir-zahidi/)
