@@ -1,11 +1,6 @@
-# FacturationPro Enterprise
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/zellige/banner-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/zellige/banner-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/zellige/banner-dark.svg"><img src="assets/zellige/banner-light.svg" width="100%" alt="FacturationPro. Billing and inventory for Windows, working fully offline. C++, VCL, SQLite."></picture>
 
 > A Windows desktop billing and inventory product for small businesses, covering quotations, invoices, payments, stock, reports, and role-aware administration.
-
-![Portfolio case study](https://img.shields.io/badge/status-portfolio_case_study-5cf2c1?labelColor=0a0e14)
-![Implementation](https://img.shields.io/badge/implementation-private-5cf2c1?labelColor=0a0e14)
-![Desktop](https://img.shields.io/badge/desktop-Windows_VCL-5cf2c1?labelColor=0a0e14)
-![Storage](https://img.shields.io/badge/storage-SQLite-5cf2c1?labelColor=0a0e14)
 
 ## Case file
 
@@ -15,9 +10,9 @@ FacturationPro is a standalone Windows application for the complete small-busine
 Clients → Quotes → Invoices → Payments → Stock → Reports
 ```
 
-The product is designed for customers who need an installable, offline-capable application with local data ownership rather than a browser-only subscription workflow.
+The product is designed for businesses that need an installable, offline-capable application with local data ownership rather than a browser-only subscription workflow.
 
-This repository is a **portfolio mirror**. The complete buildable application and customer-specific implementation remain private; the public material documents the product shape, architecture, UI work, and selected evidence.
+This repository is a **portfolio mirror**. The complete buildable application remains private; the public material documents the product shape, architecture, UI work, and selected evidence.
 
 ## Product surface
 
@@ -64,8 +59,6 @@ The desktop choice is intentional: local data ownership, predictable installatio
 |:--:|:--:|
 | ![FacturationPro dashboard](screenshots/dashboard.png) | ![FacturationPro invoices](screenshots/invoices.png) |
 
-![FacturationPro PDF export](screenshots/pdf-export.png)
-
 More UI states are available in [`screenshots/`](screenshots/), including clients, products, reports, settings, and login.
 
 ## Delivery milestones
@@ -83,7 +76,7 @@ This case study demonstrates desktop product thinking, domain modeling, local pe
 
 ## Private implementation boundary
 
-The active customer implementation is private. This mirror exists to show architecture, UI quality, and product reasoning without exposing customer data, the buildable source, or proprietary deployment details.
+The full source is private. This mirror shows the architecture, interface, and product reasoning. The screenshots use the sample data shipped with the application.
 
 For licensing or custom-build discussions: **yassirzahidi8@gmail.com**.
 
@@ -92,3 +85,7 @@ For licensing or custom-build discussions: **yassirzahidi8@gmail.com**.
 - [Portfolio](https://y-zahidi.github.io)
 - [GitHub profile](https://github.com/y-zahidi)
 - [LinkedIn](https://www.linkedin.com/in/yassir-zahidi/)
+
+---
+
+<sub>**More software and data:** [HTMLCamp](https://github.com/y-zahidi/HTMLCamp) · [Rabat Cultural Website](https://github.com/y-zahidi/Rabat-Cultural-Website) · [eduflow-lms](https://github.com/y-zahidi/eduflow-lms) · [Water Stress Morocco](https://github.com/y-zahidi/water-stress-morocco-analytics) · [Linux MOTD Dashboard](https://github.com/y-zahidi/linux-motd-dashboard-showcase) · [everything else](https://github.com/y-zahidi)</sub>
